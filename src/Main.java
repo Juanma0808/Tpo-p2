@@ -1,4 +1,4 @@
-import sistema.RedProfesional;
+
 import entidades.CambioPerfil;
 import entidades.Empresa;
 import entidades.Habilidad;
