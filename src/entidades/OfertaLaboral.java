@@ -4,9 +4,8 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.Queue;
 
-/**
+/*
  * Oferta de trabajo publicada por una Empresa.
- * Las postulaciones se administran en cola FIFO (LinkedList como Queue).
  */
 public class OfertaLaboral {
 
@@ -15,8 +14,6 @@ public class OfertaLaboral {
     private String titulo;
     private String descripcion;
     private Date fecha;
-
-    // Cola FIFO de postulaciones: el primero en postularse es el primero en ser atendido
     private Queue<Postulacion> postulaciones;
 
     public OfertaLaboral(String id, Empresa empresa, String titulo, String descripcion) {
@@ -34,7 +31,7 @@ public class OfertaLaboral {
         this.postulaciones = new LinkedList<>();
     }
 
-    /**
+    /*
      * Encola una nueva postulación al final de la cola FIFO.
      */
     public void agregarPostulacion(Postulacion p) {
@@ -44,9 +41,8 @@ public class OfertaLaboral {
                 + " en oferta '" + titulo + "'");
     }
 
-    /**
+    /*
      * Desencola y retorna la postulación más antigua (FIFO).
-     * @throws IllegalStateException si no hay postulaciones.
      */
     public Postulacion siguientePostulacion() {
         if (!hayPostulaciones()) throw new IllegalStateException("No hay postulaciones en cola.");
@@ -55,7 +51,6 @@ public class OfertaLaboral {
 
     public boolean hayPostulaciones() { return !postulaciones.isEmpty(); }
 
-    // --- Getters ---
     public String getId() { return id; }
     public Empresa getEmpresa() { return empresa; }
     public String getTitulo() { return titulo; }

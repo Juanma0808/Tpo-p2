@@ -1,22 +1,11 @@
-
 import entidades.CambioPerfil;
+import java.util.List;
 import entidades.Empresa;
 import entidades.Habilidad;
 import entidades.OfertaLaboral;
 import entidades.Postulacion;
 import entidades.Usuario;
-import java.util.List;
 
-/**
- * Clase principal de prueba del sistema de red profesional.
- *
- * Ejercita todas las estructuras de datos implementadas:
- *   1. HashMap       → registro y busqueda de usuarios en RedProfesional
- *   2. Grafo + BFS   → conexiones, grado de separacion y recomendaciones
- *   3. Stack (LIFO)  → edicion de perfil y deshacer cambios en Usuario
- *   4. Arbol general → jerarquia de habilidades en Usuario (DFS buscar)
- *   5. LinkedList    → cola FIFO de postulaciones en OfertaLaboral
- */
 public class Main {
 
     public static void main(String[] args) {
@@ -30,7 +19,7 @@ public class Main {
 
         RedProfesional red = new RedProfesional();
 
-        // Creamos los usuarios del diagrama del TP
+        // Creamos usuarios del diagrama del TP
         Usuario ana    = new Usuario("u-001", "Ana Perez",    "ana@mail.com",    "Backend Dev");
         Usuario carlos = new Usuario("u-002", "Carlos Gomez", "carlos@mail.com", "DevOps");
         Usuario luis   = new Usuario("u-003", "Luis Garcia",  "luis@mail.com",   "Frontend Dev");
@@ -38,7 +27,7 @@ public class Main {
         Usuario marta  = new Usuario("u-005", "Marta Silva",  "marta@mail.com",  "UX Designer");
         Usuario sofia  = new Usuario("u-006", "Sofia Torres", "sofia@mail.com",  "ML Engineer");
 
-        // Registramos en el HashMap — cada put() es O(1)
+        // Registramos en el Diccionario
         red.registrarUsuario(ana);
         red.registrarUsuario(carlos);
         red.registrarUsuario(luis);
@@ -46,7 +35,7 @@ public class Main {
         red.registrarUsuario(marta);
         red.registrarUsuario(sofia);
 
-        // Busqueda por ID — get() del HashMap es O(1)
+        // Busqueda por ID
         System.out.println("\n>> Busqueda por ID 'u-003':");
         Usuario encontrado = red.buscarUsuario("u-003");
         System.out.println("   Resultado: " + encontrado);
@@ -70,14 +59,6 @@ public class Main {
 
         /*
          * Conectamos segun el diagrama del TP:
-         *
-         *         Carlos
-         *        /      \
-         *      Ana      Luis
-         *     /   \       \
-         *  Marta  Pedro   Sofia
-         *           \
-         *           Luis (ya conectado arriba)
          */
         red.conectar("u-001", "u-002"); // Ana    <-> Carlos
         red.conectar("u-001", "u-005"); // Ana    <-> Marta
@@ -107,9 +88,7 @@ public class Main {
          */
         System.out.println(">> Grados de separacion desde Ana (u-001):\n");
 
-        int[][] pares = {
-            // {origen_idx, destino_idx, grado_esperado}
-        };
+        int[][] pares = {};
 
         imprimirGrado(red, "u-001", "u-001", "Ana    → Ana    (misma persona)");
         imprimirGrado(red, "u-001", "u-002", "Ana    → Carlos (contacto directo)");
@@ -202,20 +181,6 @@ public class Main {
 
         /*
          * Construimos el arbol del diagrama del TP para el usuario Pedro:
-         *
-         *   Tecnologia  (raiz)
-         *   ├── Desarrollo
-         *   │   ├── Java
-         *   │   │   └── Spring
-         *   │   └── Python
-         *   │       └── Django
-         *   ├── Infraestructura
-         *   │   ├── Cloud
-         *   │   └── DevOps
-         *   └── Datos
-         *       ├── SQL
-         *       ├── ML
-         *       └── ETL
          */
 
         // Nodo raiz
@@ -348,7 +313,7 @@ public class Main {
 
     // --- Metodos auxiliares para formato de consola ---
 
-    /**
+    /*
      * Imprime el grado de separacion entre dos usuarios con formato.
      */
     private static void imprimirGrado(RedProfesional red, String id1, String id2, String descripcion) {
@@ -356,7 +321,7 @@ public class Main {
         System.out.println("   " + descripcion + "  →  grado: " + grado);
     }
 
-    /**
+    /*
      * Imprime un separador visual con titulo para la consola.
      */
     private static void separador(String titulo) {

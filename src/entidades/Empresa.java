@@ -3,18 +3,16 @@ package entidades;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * Representa una empresa que publica ofertas laborales en la plataforma.
  */
 public class Empresa {
 
     private String id;
     private String nombre;
-    private String sector;       // ej: "Tecnología", "Finanzas"
+    private String sector;
     private String emailContacto;
-    private String descripcion;  // breve descripción de la empresa
-
-    // Lista de ofertas publicadas por esta empresa
+    private String descripcion;
     private List<OfertaLaboral> ofertas;
 
     public Empresa(String id, String nombre, String sector, String descripcion, String emailContacto) {
@@ -30,7 +28,8 @@ public class Empresa {
         this.emailContacto = (emailContacto != null) ? emailContacto.trim() : "";
         this.ofertas       = new ArrayList<>();
     }
-    /**
+    
+    /*
      * Crea y registra una nueva oferta laboral publicada por esta empresa.
      */
     public void publicarOferta(OfertaLaboral oferta) {
@@ -39,7 +38,7 @@ public class Empresa {
         System.out.println("[Empresa] " + nombre + " publicó oferta: " + oferta.getTitulo());
     }
 
-    /**
+    /*
      * Procesa la siguiente postulación en la cola FIFO de la primera oferta
      * que tenga postulaciones pendientes.
      */
@@ -57,7 +56,7 @@ public class Empresa {
         System.out.println("[Empresa] '" + nombre + "': no hay postulaciones pendientes.");
     }
 
-    // --- Getters ---
+
     public String getId() { return id; }
     public String getNombre() { return nombre; }
     public String getSector() { return sector; }

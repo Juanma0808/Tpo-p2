@@ -13,7 +13,7 @@ import java.util.HashMap;
 public class RedProfesional {
 
     // =====================================================================
-    // DICCIONARIO DE USUARIOS (arreglo de entradas clave-valor)
+    // DICCIONARIO DE USUARIOS
     // =====================================================================
 
     private static class EntradaUsuario {
@@ -27,12 +27,12 @@ public class RedProfesional {
     private static final int CAPACIDAD_INICIAL = 10;
 
     // =====================================================================
-    // GRAFO DE CONTACTOS (lista de adyacencia: arreglo de nodos con vecinos)
+    // GRAFO DE CONTACTOS
     // =====================================================================
 
     private static class NodoGrafo {
         String id;
-        String[] vecinos;   // IDs de contactos directos
+        String[] vecinos;
         int cantVecinos;
         NodoGrafo(String id) {
             this.id = id;
@@ -40,10 +40,8 @@ public class RedProfesional {
             this.cantVecinos = 0;
         }
         void agregarVecino(String vecinoId) {
-            // Evitar duplicados
             for (int i = 0; i < cantVecinos; i++) if (vecinos[i].equals(vecinoId)) return;
             if (cantVecinos == vecinos.length) {
-                // Crecer el arreglo de vecinos
                 String[] nuevo = new String[vecinos.length * 2];
                 for (int i = 0; i < cantVecinos; i++) nuevo[i] = vecinos[i];
                 vecinos = nuevo;
@@ -98,7 +96,9 @@ public class RedProfesional {
     // OPERACIONES DEL GRAFO
     // =====================================================================
 
-    /** Agrega un nodo al grafo si no existe. */
+    /*
+     * Agrega un nodo al grafo si no existe. 
+     */
     private void agregarNodoGrafo(String id) {
         if (buscarNodo(id) != null) return;
         if (cantNodos == nodos.length) {
@@ -115,7 +115,9 @@ public class RedProfesional {
         return null;
     }
 
-    /** Conecta dos usuarios de forma bidireccional. Lanza excepción si ya están conectados. */
+    /*
+     *  Conecta dos usuarios de forma bidireccional. Lanza excepción si ya están conectados. 
+     */
     public void conectar(String id1, String id2) {
         if (buscarUsuario(id1) == null) throw new IllegalArgumentException("Usuario no registrado: " + id1);
         if (buscarUsuario(id2) == null) throw new IllegalArgumentException("Usuario no registrado: " + id2);
@@ -130,14 +132,13 @@ public class RedProfesional {
         System.out.println("[Red] Conectados: " + id1 + " ↔ " + id2);
     }
 
-    /**
+    /*
      * Calcula el grado de separación entre dos usuarios usando BFS.
      * Retorna -1 si no hay camino.
      */
     public int gradoSeparacion(String id1, String id2) {
         if (id1.equals(id2)) return 0;
 
-        // BFS con cola manual (arreglo circular simple)
         String[] cola      = new String[cantNodos];
         int[]    distancia = new int[cantNodos];
         String[] visitados = new String[cantNodos];
@@ -170,11 +171,10 @@ public class RedProfesional {
         return -1;
     }
 
-    /**
+    /*
      * Elimina un usuario del diccionario y lo desconecta del grafo.
      */
     public void eliminarUsuario(String id) {
-        // Eliminar del diccionario
         boolean eliminado = false;
         for (int i = 0; i < cantUsuarios; i++) {
             if (entradas[i].id.equals(id)) {
@@ -208,7 +208,7 @@ public class RedProfesional {
         System.out.println("[Red] Usuario " + id + " eliminado del sistema.");
     }
 
-    /**
+    /*
      * Retorna el grafo como Map<String, List<String>> para visualización.
      * Clave: id de usuario, Valor: lista de ids de sus contactos.
      */
@@ -222,7 +222,7 @@ public class RedProfesional {
         return mapa;
     }
 
-    /**
+    /*
      * Recomienda contactos de segundo grado (amigos de amigos que aún
      * no son contactos directos del usuario).
      */

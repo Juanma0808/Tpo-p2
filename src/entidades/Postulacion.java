@@ -2,42 +2,19 @@ package entidades;
 
 import java.util.Date;
 
-/**
+/*
  * Representa la postulacion de un usuario a una oferta laboral.
- *
- * Las instancias de esta clase son los ELEMENTOS que se almacenan
- * en la Cola FIFO de OfertaLaboral. El orden de creacion (fecha)
- * determina el orden de procesamiento.
- *
- * Estados posibles del ciclo de vida:
- *   PENDIENTE → EN_REVISION → ACEPTADO / RECHAZADO
  */
 public class Postulacion {
 
-    // Identificador unico de la postulacion
     private String id;
-
-    // Usuario que realiza la postulacion
     private Usuario usuario;
-
-    // Oferta a la que el usuario se postula
     private OfertaLaboral oferta;
-
-    // Fecha y hora exacta de la postulacion — determina el orden en la cola FIFO
     private Date fecha;
-
-    // Estado actual de la postulacion en su ciclo de vida
     private String estado;
 
-    /**
+    /*
      * Crea una postulacion vinculando un usuario con una oferta laboral.
-     * La fecha se registra automaticamente al momento de la creacion.
-     * El estado inicial es siempre "PENDIENTE".
-     *
-     * @param id      Identificador unico. No puede ser null ni vacio.
-     * @param usuario Usuario postulante. No puede ser null.
-     * @param oferta  Oferta a la que se postula. No puede ser null.
-     * @throws IllegalArgumentException si algun parametro es invalido.
      */
     public Postulacion(String id, Usuario usuario, OfertaLaboral oferta) {
         if (id == null)
@@ -54,7 +31,6 @@ public class Postulacion {
         this.estado  = "PENDIENTE";
     }
 
-    // --- Getters y Setter de estado ---
 
     public String        getId()      { return id; }
     public Usuario       getUsuario() { return usuario; }
@@ -62,9 +38,8 @@ public class Postulacion {
     public Date          getFecha()   { return fecha; }
     public String        getEstado()  { return estado; }
 
-    /**
+    /*
      * Actualiza el estado de la postulacion.
-     * @param estado Nuevo estado. Ej: "EN_REVISION", "ACEPTADO", "RECHAZADO".
      */
     public void setEstado(String estado) {
         if (estado == null)

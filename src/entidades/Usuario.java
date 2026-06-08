@@ -3,10 +3,8 @@ package entidades;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
+/*
  * Representa a un profesional registrado en la plataforma.
- * Contiene su información, árbol de habilidades (raíz) y
- * una pila de historial de cambios implementada manualmente.
  */
 public class Usuario {
 
@@ -14,11 +12,7 @@ public class Usuario {
     private String nombre;
     private String email;
     private String especialidad;
-
-    // Raíz del árbol de habilidades (null si no tiene habilidades)
     private Habilidad habilidades;
-
-    // --- Pila LIFO de cambios de perfil (implementación manual con arreglo) ---
     private CambioPerfil[] pilaCambios;
     private int topePila;
     private static final int CAPACIDAD_PILA = 20;
@@ -46,7 +40,7 @@ public class Usuario {
         System.out.println("[Sistema] Usuario registrado: " + id + " - " + nombre);
     }
 
-    /**
+    /*
      * Modifica un campo del perfil y apila el cambio para poder deshacerlo.
      */
     public void editarPerfil(String campo, String valor) {
@@ -73,20 +67,18 @@ public class Usuario {
                 throw new IllegalArgumentException("Campo no reconocido: " + campo);
         }
 
-        // Apilamos el cambio (push)
         if (topePila < pilaCambios.length - 1) {
             pilaCambios[++topePila] = new CambioPerfil(campo.trim().toLowerCase(), valorPrevio, valor.trim());
         }
         System.out.println("[Perfil] Campo '" + campo + "' actualizado en " + id);
     }
 
-    /**
+    /*
      * Deshace el último cambio de perfil (pop de la pila).
      */
     public void deshacerCambio() {
         if (topePila < 0) throw new IllegalStateException("No hay cambios para deshacer.");
 
-        // Pop: tomamos el tope y decrementamos
         CambioPerfil ultimo = pilaCambios[topePila--];
         switch (ultimo.getCampo()) {
             case "email":        this.email = ultimo.getValorAnterior(); break;
@@ -96,20 +88,15 @@ public class Usuario {
         System.out.println("[Deshacer] Campo '" + ultimo.getCampo() + "' revertido a: " + ultimo.getValorAnterior());
     }
 
-    /**
-     * Establece la habilidad raíz del árbol (un solo argumento).
-     * Equivalente a agregarHabilidad(h, null).
+    /*
+     * Establece la habilidad raíz del árbol (un solo argumento)..
      */
     public void agregarHabilidad(Habilidad h) {
         agregarHabilidad(h, null);
     }
 
-    /**
+    /*
      * Agrega una habilidad al árbol. Si no hay raíz, la establece como raíz.
-     * De lo contrario, la agrega como hija del nodo con el nombre dado.
-     *
-     * @param h           Habilidad a agregar.
-     * @param nombrePadre Nombre del nodo padre, o null para establecer como raíz.
      */
     public void agregarHabilidad(Habilidad h, String nombrePadre) {
         if (habilidades == null) {
@@ -122,15 +109,16 @@ public class Usuario {
         }
     }
 
-    /**
+    /*
      * Retorna la raíz del árbol de habilidades.
-     * Usá .buscar(), .getNombre(), .getHijos() sobre el resultado.
      */
     public Habilidad getHabilidades() {
         return habilidades;
     }
 
-    /** Retorna todos los nombres de habilidades como lista (recorrido DFS). */
+    /*
+     * Retorna todos los nombres de habilidades como lista (recorrido DFS). 
+     */
     public List<String> listarHabilidades() {
         List<String> lista = new ArrayList<>();
         if (habilidades != null) recolectarNombres(habilidades, lista);
@@ -143,7 +131,6 @@ public class Usuario {
         for (Habilidad hijo : nodo.getHijos()) recolectarNombres(hijo, acumulador);
     }
 
-    // --- Getters ---
     public String getId()             { return id; }
     public String getNombre()         { return nombre; }
     public String getEmail()          { return email; }
