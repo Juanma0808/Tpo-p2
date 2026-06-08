@@ -13,9 +13,9 @@ public class Main {
         separador("INICIO DEL SISTEMA — Red Profesional IT");
 
         // ============================================================
-        // 1. HASHMAP — Registro y busqueda de usuarios
+        // 1. Diccionario — Registro y busqueda de usuarios
         // ============================================================
-        separador("1. HASHMAP — Registro de usuarios (O(1))");
+        separador("1. DICCIONARIO — Registro de usuarios (O(1))");
 
         RedProfesional red = new RedProfesional();
 
