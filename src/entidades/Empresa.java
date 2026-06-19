@@ -1,11 +1,12 @@
 package entidades;
 
 import interfaces.IGestorEmpleo;
-import java.util.ArrayList;
-import java.util.List;
+import tda.ILista;
+import tda.Lista;
 
 /*
  * Representa una empresa que publica ofertas laborales en la plataforma.
+ * La lista de ofertas usa el TDA Lista propio (no ArrayList de Java).
  */
 public class Empresa implements IGestorEmpleo {
 
@@ -14,55 +15,67 @@ public class Empresa implements IGestorEmpleo {
     private String sector;
     private String emailContacto;
     private String descripcion;
-    private List<OfertaLaboral> ofertas;
+
+    /*
+     * Lista de ofertas laborales publicadas por esta empresa.
+     * Usa el TDA Lista propio: lista enlazada sin clases de java.util.
+     */
+    private ILista<OfertaLaboral> ofertas;
 
     public Empresa(String id, String nombre, String sector, String descripcion, String emailContacto) {
         if (id == null || id.trim().isEmpty())
-            throw new IllegalArgumentException("El ID de empresa no puede ser nulo o vacío.");
+            throw new IllegalArgumentException("El ID de empresa no puede ser nulo o vacio.");
         if (nombre == null || nombre.trim().isEmpty())
-            throw new IllegalArgumentException("El nombre de empresa no puede ser nulo o vacío.");
+            throw new IllegalArgumentException("El nombre de empresa no puede ser nulo o vacio.");
 
         this.id            = id.trim();
         this.nombre        = nombre.trim();
-        this.sector        = (sector != null) ? sector.trim() : "";
-        this.descripcion   = (descripcion != null) ? descripcion.trim() : "";
+        this.sector        = (sector != null)        ? sector.trim()        : "";
+        this.descripcion   = (descripcion != null)   ? descripcion.trim()   : "";
         this.emailContacto = (emailContacto != null) ? emailContacto.trim() : "";
-        this.ofertas       = new ArrayList<>();
-    }
-    
-    /*
-     * Crea y registra una nueva oferta laboral publicada por esta empresa.
-     */
-    public void publicarOferta(OfertaLaboral oferta) {
-        if (oferta == null) throw new IllegalArgumentException("La oferta no puede ser nula.");
-        ofertas.add(oferta);
-        System.out.println("[Empresa] " + nombre + " publicó oferta: " + oferta.getTitulo());
+        this.ofertas       = new Lista<>(); // lista enlazada propia, sin ArrayList
     }
 
     /*
-     * Procesa la siguiente postulación en la cola FIFO de la primera oferta
-     * que tenga postulaciones pendientes.
+     * Publica una nueva oferta laboral agregandola al final de la lista.
      */
+    @Override
+    public void publicarOferta(OfertaLaboral oferta) {
+        if (oferta == null) throw new IllegalArgumentException("La oferta no puede ser nula.");
+        ofertas.agregar(oferta);  // TDA Lista: agregar al final
+        System.out.println("[Empresa] " + nombre + " publico oferta: " + oferta.getTitulo());
+    }
+
+    /*
+     * Procesa la siguiente postulacion en la cola FIFO de la primera oferta
+     * que tenga postulaciones pendientes.
+     * Recorre la lista de ofertas por indice (sin for-each de Java).
+     */
+    @Override
     public void procesarPostulacion() {
-        for (OfertaLaboral oferta : ofertas) {
+        // Iteracion por indice sobre el TDA Lista propio
+        for (int i = 0; i < ofertas.longitud(); i++) {
+            OfertaLaboral oferta = ofertas.obtener(i);
             if (oferta.hayPostulaciones()) {
                 Postulacion procesada = oferta.siguientePostulacion();
                 procesada.setEstado("EN_REVISION");
                 System.out.println("[Empresa] '" + nombre + "' proceso postulacion de '"
                         + procesada.getUsuario().getNombre()
-                        + "' para '" + oferta.getTitulo() + "' → EN_REVISION");
+                        + "' para '" + oferta.getTitulo() + "' -> EN_REVISION");
                 return;
             }
         }
         System.out.println("[Empresa] '" + nombre + "': no hay postulaciones pendientes.");
     }
 
+    // --- Getters ---
+    public String                getId()            { return id; }
+    public String                getNombre()        { return nombre; }
+    public String                getSector()        { return sector; }
+    public String                getEmailContacto() { return emailContacto; }
 
-    public String getId() { return id; }
-    public String getNombre() { return nombre; }
-    public String getSector() { return sector; }
-    public String getEmailContacto() { return emailContacto; }
-    public List<OfertaLaboral> getOfertas() { return ofertas; }
+    @Override
+    public ILista<OfertaLaboral> getOfertas()       { return ofertas; } // retorna TDA Lista propio
 
     @Override
     public String toString() {

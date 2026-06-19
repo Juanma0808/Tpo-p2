@@ -1,10 +1,9 @@
-import entidades.CambioPerfil;
-import java.util.List;
 import entidades.Empresa;
 import entidades.Habilidad;
 import entidades.OfertaLaboral;
 import entidades.Postulacion;
 import entidades.Usuario;
+import tda.ILista;
 
 public class Main {
 
@@ -88,8 +87,6 @@ public class Main {
          */
         System.out.println(">> Grados de separacion desde Ana (u-001):\n");
 
-        int[][] pares = {};
-
         imprimirGrado(red, "u-001", "u-001", "Ana    → Ana    (misma persona)");
         imprimirGrado(red, "u-001", "u-002", "Ana    → Carlos (contacto directo)");
         imprimirGrado(red, "u-001", "u-005", "Ana    → Marta  (contacto directo)");
@@ -97,7 +94,7 @@ public class Main {
         imprimirGrado(red, "u-001", "u-003", "Ana    → Luis   (amigo de Carlos/Pedro)");
         imprimirGrado(red, "u-001", "u-006", "Ana    → Sofia  (amigo de Luis)");
 
-        // Grado -1: sin camino (eliminamos a Sofia temporalmente para probarlo)
+        // Grado -1: sin camino
         System.out.println("\n>> Grado de separacion con usuario que no esta en el grafo:");
         System.out.println("   u-001 → u-999: " + red.gradoSeparacion("u-001", "u-999")
                 + " (esperado: -1, no existe)");
@@ -111,22 +108,24 @@ public class Main {
          * Para Ana (u-001):
          *   Contactos directos: Carlos (u-002), Marta (u-005), Pedro (u-004)
          *   Contactos de 2do grado (amigos de amigos no conocidos):
-         *     - Amigos de Carlos: Luis (u-003) ← nuevo
-         *     - Amigos de Pedro:  Luis (u-003) ← ya anotado
-         *                         (Luis tambien conecta con Sofia, pero Sofia ya fue)
+         *     - Amigos de Carlos: Luis (u-003) <- nuevo
+         *     - Amigos de Pedro:  Luis (u-003) <- ya anotado
+         *     - Amigos de Luis: Sofia (u-006)
          *     → Recomendados: Luis (u-003), Sofia (u-006)
          */
         System.out.println(">> Recomendaciones para Ana (u-001):");
-        List<String> recsAna = red.recomendar("u-001");
-        for (String rec : recsAna) {
+        ILista<String> recsAna = red.recomendar("u-001");
+        for (int i = 0; i < recsAna.longitud(); i++) {
+            String rec = recsAna.obtener(i);
             Usuario recUsuario = red.buscarUsuario(rec);
             System.out.println("   Recomendado: " + rec
                     + (recUsuario != null ? " - " + recUsuario.getNombre() : ""));
         }
 
         System.out.println("\n>> Recomendaciones para Carlos (u-002):");
-        List<String> recsCarlos = red.recomendar("u-002");
-        for (String rec : recsCarlos) {
+        ILista<String> recsCarlos = red.recomendar("u-002");
+        for (int i = 0; i < recsCarlos.longitud(); i++) {
+            String rec = recsCarlos.obtener(i);
             Usuario recUsuario = red.buscarUsuario(rec);
             System.out.println("   Recomendado: " + rec
                     + (recUsuario != null ? " - " + recUsuario.getNombre() : ""));
@@ -250,9 +249,9 @@ public class Main {
         }
 
         // ============================================================
-        // 7. LINKEDLIST FIFO — Ofertas laborales y postulaciones
+        // 7. COLA FIFO — Ofertas laborales y postulaciones
         // ============================================================
-        separador("7. LINKEDLIST FIFO — Postulaciones laborales");
+        separador("7. COLA FIFO — Postulaciones laborales");
 
         // Creamos la empresa
         Empresa acme = new Empresa(
@@ -269,7 +268,7 @@ public class Main {
         );
         acme.publicarOferta(ofertaBackend);
 
-        // Los usuarios se postulan en orden (addLast — enqueue al fondo)
+        // Los usuarios se postulan en orden (enqueue al fondo)
         System.out.println("\n>> Postulaciones entrantes (orden de llegada):");
         Postulacion p1 = new Postulacion("p-001", ana,    ofertaBackend);
         Postulacion p2 = new Postulacion("p-002", carlos, ofertaBackend);
@@ -281,7 +280,7 @@ public class Main {
         ofertaBackend.agregarPostulacion(p3); // Luis
         ofertaBackend.agregarPostulacion(p4); // Pedro  → fondo de la cola
 
-        // Procesamos en orden FIFO (removeFirst — dequeue del frente)
+        // Procesamos en orden FIFO (dequeue del frente)
         System.out.println("\n>> Procesando postulaciones (FIFO — primero en llegar, primero en ser procesado):");
         while (ofertaBackend.hayPostulaciones()) {
             acme.procesarPostulacion();
@@ -297,12 +296,14 @@ public class Main {
         separador("8. ELIMINACION — Borrar usuario del sistema");
 
         System.out.println(">> Estado del grafo antes de eliminar a Marta (u-005):");
-        System.out.println("   Vecinos de Ana (u-001): " + red.getGrafo().get("u-001"));
+        ILista<String> vecinosAntes = red.getVecinos("u-001");
+        System.out.println("   Vecinos de Ana (u-001): " + vecinosAntes);
 
         red.eliminarUsuario("u-005");
 
         System.out.println("\n>> Estado del grafo despues de eliminar a Marta:");
-        System.out.println("   Vecinos de Ana (u-001): " + red.getGrafo().get("u-001"));
+        ILista<String> vecinosDespues = red.getVecinos("u-001");
+        System.out.println("   Vecinos de Ana (u-001): " + vecinosDespues);
         System.out.println("   Busqueda de u-005: " + red.buscarUsuario("u-005"));
 
         // ============================================================

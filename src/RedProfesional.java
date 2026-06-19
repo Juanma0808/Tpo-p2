@@ -1,47 +1,74 @@
 import entidades.Usuario;
 import interfaces.IGestorRed;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
+import tda.ILista;
+import tda.Lista;
 
-/**
+/*
  * Controlador principal de la red profesional.
- * Integra internamente:
- *   - Diccionario de usuarios (arreglo de pares clave-valor)
- *   - Grafo de contactos (listas de adyacencia con arreglos)
+ * Implementa IGestorRed sin importar ninguna clase de java.util.
+ *
+ * Estructuras propias utilizadas:
+ *
+ *   DICCIONARIO de usuarios (arreglo manual de pares clave-valor):
+ *     EntradaUsuario[] entradas — crece dinamicamente al duplicarse.
+ *     Busqueda lineal O(n): recorre el arreglo comparando IDs.
+ *
+ *   GRAFO NO DIRIGIDO (arreglo de NodoGrafo, cada uno con arreglo de vecinos):
+ *     NodoGrafo[] nodos — cada nodo tiene String[] vecinos dinamico.
+ *     Aristas bidireccionales: conectar(A,B) agrega B en vecinos de A
+ *     y A en vecinos de B.
+ *
+ *   TDA Lista propio (Lista<T>) para retornar colecciones sin java.util.
  */
 public class RedProfesional implements IGestorRed {
 
-    // =====================================================================
+    // =========================================================
     // DICCIONARIO DE USUARIOS
-    // =====================================================================
+    // =========================================================
 
+    /*
+     * Par clave-valor del diccionario: ID → Usuario.
+     */
     private static class EntradaUsuario {
-        String id;
+        String  id;
         Usuario usuario;
-        EntradaUsuario(String id, Usuario usuario) { this.id = id; this.usuario = usuario; }
+        EntradaUsuario(String id, Usuario usuario) {
+            this.id      = id;
+            this.usuario = usuario;
+        }
     }
 
+    // Arreglo dinamico de entradas (se duplica al llenarse)
     private EntradaUsuario[] entradas;
-    private int cantUsuarios;
+    private int              cantUsuarios;
     private static final int CAPACIDAD_INICIAL = 10;
 
-    // =====================================================================
-    // GRAFO DE CONTACTOS
-    // =====================================================================
+    // =========================================================
+    // GRAFO NO DIRIGIDO — Lista de adyacencia con arreglos
+    // =========================================================
 
+    /*
+     * Nodo del grafo: almacena el ID del usuario y un arreglo dinamico
+     * de IDs vecinos (contactos directos).
+     */
     private static class NodoGrafo {
-        String id;
+        String   id;
         String[] vecinos;
-        int cantVecinos;
+        int      cantVecinos;
+
         NodoGrafo(String id) {
-            this.id = id;
-            this.vecinos = new String[CAPACIDAD_INICIAL];
+            this.id          = id;
+            this.vecinos     = new String[CAPACIDAD_INICIAL];
             this.cantVecinos = 0;
         }
+
+        /*
+         * Agrega un vecino al arreglo. Si esta lleno, duplica la capacidad.
+         * Ignora duplicados silenciosamente.
+         */
         void agregarVecino(String vecinoId) {
-            for (int i = 0; i < cantVecinos; i++) if (vecinos[i].equals(vecinoId)) return;
+            for (int i = 0; i < cantVecinos; i++)
+                if (vecinos[i].equals(vecinoId)) return; // ya existe
             if (cantVecinos == vecinos.length) {
                 String[] nuevo = new String[vecinos.length * 2];
                 for (int i = 0; i < cantVecinos; i++) nuevo[i] = vecinos[i];
@@ -51,25 +78,29 @@ public class RedProfesional implements IGestorRed {
         }
     }
 
+    // Arreglo dinamico de nodos del grafo
     private NodoGrafo[] nodos;
-    private int cantNodos;
+    private int         cantNodos;
 
-    // =====================================================================
+    // =========================================================
     // CONSTRUCTOR
-    // =====================================================================
+    // =========================================================
 
     public RedProfesional() {
-        this.entradas    = new EntradaUsuario[CAPACIDAD_INICIAL];
+        this.entradas     = new EntradaUsuario[CAPACIDAD_INICIAL];
         this.cantUsuarios = 0;
-        this.nodos       = new NodoGrafo[CAPACIDAD_INICIAL];
-        this.cantNodos   = 0;
+        this.nodos        = new NodoGrafo[CAPACIDAD_INICIAL];
+        this.cantNodos    = 0;
     }
 
-    // =====================================================================
-    // OPERACIONES DE USUARIOS
-    // =====================================================================
+    // =========================================================
+    // GESTION DE USUARIOS
+    // =========================================================
 
-    /** Registra un usuario en el diccionario y en el grafo. */
+    /*
+     * Registra un usuario en el diccionario y lo agrega al grafo como nodo.
+     */
+    @Override
     public void registrarUsuario(Usuario u) {
         if (u == null) throw new IllegalArgumentException("El usuario no puede ser nulo.");
         if (buscarUsuario(u.getId()) != null)
@@ -80,101 +111,21 @@ public class RedProfesional implements IGestorRed {
         u.registrar();
     }
 
-    /** Busca un usuario por ID. Retorna null si no existe. */
+    /*
+     * Busca un usuario por ID recorriendo el arreglo. O(n).
+     * Retorna null si no existe.
+     */
+    @Override
     public Usuario buscarUsuario(String id) {
         for (int i = 0; i < cantUsuarios; i++)
             if (entradas[i].id.equals(id)) return entradas[i].usuario;
         return null;
     }
 
-    private void crecerEntradas() {
-        EntradaUsuario[] nuevo = new EntradaUsuario[entradas.length * 2];
-        for (int i = 0; i < cantUsuarios; i++) nuevo[i] = entradas[i];
-        entradas = nuevo;
-    }
-
-    // =====================================================================
-    // OPERACIONES DEL GRAFO
-    // =====================================================================
-
     /*
-     * Agrega un nodo al grafo si no existe. 
+     * Elimina un usuario del diccionario y del grafo (con sus aristas).
      */
-    private void agregarNodoGrafo(String id) {
-        if (buscarNodo(id) != null) return;
-        if (cantNodos == nodos.length) {
-            NodoGrafo[] nuevo = new NodoGrafo[nodos.length * 2];
-            for (int i = 0; i < cantNodos; i++) nuevo[i] = nodos[i];
-            nodos = nuevo;
-        }
-        nodos[cantNodos++] = new NodoGrafo(id);
-    }
-
-    private NodoGrafo buscarNodo(String id) {
-        for (int i = 0; i < cantNodos; i++)
-            if (nodos[i].id.equals(id)) return nodos[i];
-        return null;
-    }
-
-    /*
-     *  Conecta dos usuarios de forma bidireccional. Lanza excepción si ya están conectados. 
-     */
-    public void conectar(String id1, String id2) {
-        if (buscarUsuario(id1) == null) throw new IllegalArgumentException("Usuario no registrado: " + id1);
-        if (buscarUsuario(id2) == null) throw new IllegalArgumentException("Usuario no registrado: " + id2);
-        // Verificar si ya están conectados
-        NodoGrafo nodo1 = buscarNodo(id1);
-        for (int i = 0; i < nodo1.cantVecinos; i++) {
-            if (nodo1.vecinos[i].equals(id2))
-                throw new IllegalStateException("Los usuarios " + id1 + " y " + id2 + " ya están conectados.");
-        }
-        buscarNodo(id1).agregarVecino(id2);
-        buscarNodo(id2).agregarVecino(id1);
-        System.out.println("[Red] Conectados: " + id1 + " ↔ " + id2);
-    }
-
-    /*
-     * Calcula el grado de separación entre dos usuarios usando BFS.
-     * Retorna -1 si no hay camino.
-     */
-    public int gradoSeparacion(String id1, String id2) {
-        if (id1.equals(id2)) return 0;
-
-        String[] cola      = new String[cantNodos];
-        int[]    distancia = new int[cantNodos];
-        String[] visitados = new String[cantNodos];
-        int frente = 0, fin = 0, cantVisitados = 0;
-
-        cola[fin++] = id1;
-        visitados[cantVisitados++] = id1;
-        distancia[0] = 0;
-
-        while (frente < fin) {
-            String actual = cola[frente];
-            int dist = distancia[frente++];
-
-            NodoGrafo nodo = buscarNodo(actual);
-            if (nodo == null) continue;
-
-            for (int i = 0; i < nodo.cantVecinos; i++) {
-                String vecino = nodo.vecinos[i];
-                if (vecino.equals(id2)) return dist + 1;
-                // Verificar si ya fue visitado
-                boolean yaVisitado = false;
-                for (int j = 0; j < cantVisitados; j++) if (visitados[j].equals(vecino)) { yaVisitado = true; break; }
-                if (!yaVisitado) {
-                    visitados[cantVisitados++] = vecino;
-                    cola[fin] = vecino;
-                    distancia[fin++] = dist + 1;
-                }
-            }
-        }
-        return -1;
-    }
-
-    /*
-     * Elimina un usuario del diccionario y lo desconecta del grafo.
-     */
+    @Override
     public void eliminarUsuario(String id) {
         boolean eliminado = false;
         for (int i = 0; i < cantUsuarios; i++) {
@@ -187,7 +138,7 @@ public class RedProfesional implements IGestorRed {
         }
         if (!eliminado) { System.out.println("[Red] Usuario " + id + " no encontrado."); return; }
 
-        // Eliminar el nodo del grafo
+        // Eliminamos el nodo del grafo
         for (int i = 0; i < cantNodos; i++) {
             if (nodos[i].id.equals(id)) {
                 nodos[i] = nodos[--cantNodos];
@@ -195,7 +146,7 @@ public class RedProfesional implements IGestorRed {
                 break;
             }
         }
-        // Eliminar las referencias a ese id en los vecinos de otros nodos
+        // Eliminamos la referencia a ese id en los vecinos del resto
         for (int i = 0; i < cantNodos; i++) {
             NodoGrafo n = nodos[i];
             for (int j = 0; j < n.cantVecinos; j++) {
@@ -209,41 +160,150 @@ public class RedProfesional implements IGestorRed {
         System.out.println("[Red] Usuario " + id + " eliminado del sistema.");
     }
 
+    // Duplica el arreglo de entradas cuando se llena
+    private void crecerEntradas() {
+        EntradaUsuario[] nuevo = new EntradaUsuario[entradas.length * 2];
+        for (int i = 0; i < cantUsuarios; i++) nuevo[i] = entradas[i];
+        entradas = nuevo;
+    }
+
+    // =========================================================
+    // GESTION DEL GRAFO
+    // =========================================================
+
     /*
-     * Retorna el grafo como Map<String, List<String>> para visualización.
-     * Clave: id de usuario, Valor: lista de ids de sus contactos.
+     * Agrega un nodo al grafo si no existe ya.
      */
-    public Map<String, List<String>> getGrafo() {
-        Map<String, List<String>> mapa = new HashMap<>();
-        for (int i = 0; i < cantNodos; i++) {
-            List<String> vecinos = new ArrayList<>();
-            for (int j = 0; j < nodos[i].cantVecinos; j++) vecinos.add(nodos[i].vecinos[j]);
-            mapa.put(nodos[i].id, vecinos);
+    private void agregarNodoGrafo(String id) {
+        if (buscarNodo(id) != null) return;
+        if (cantNodos == nodos.length) {
+            NodoGrafo[] nuevo = new NodoGrafo[nodos.length * 2];
+            for (int i = 0; i < cantNodos; i++) nuevo[i] = nodos[i];
+            nodos = nuevo;
         }
-        return mapa;
+        nodos[cantNodos++] = new NodoGrafo(id);
+    }
+
+    // Busca un NodoGrafo por ID. Retorna null si no existe.
+    private NodoGrafo buscarNodo(String id) {
+        for (int i = 0; i < cantNodos; i++)
+            if (nodos[i].id.equals(id)) return nodos[i];
+        return null;
     }
 
     /*
-     * Recomienda contactos de segundo grado (amigos de amigos que aún
-     * no son contactos directos del usuario).
+     * Conecta dos usuarios de forma bidireccional.
+     * Lanza excepcion si alguno no existe o ya estan conectados.
      */
-    public List<String> recomendar(String id) {
-        NodoGrafo nodo = buscarNodo(id);
-        if (nodo == null) return new ArrayList<>();
+    @Override
+    public void conectar(String id1, String id2) {
+        if (buscarUsuario(id1) == null)
+            throw new IllegalArgumentException("Usuario no registrado: " + id1);
+        if (buscarUsuario(id2) == null)
+            throw new IllegalArgumentException("Usuario no registrado: " + id2);
+        NodoGrafo nodo1 = buscarNodo(id1);
+        for (int i = 0; i < nodo1.cantVecinos; i++) {
+            if (nodo1.vecinos[i].equals(id2))
+                throw new IllegalStateException("Los usuarios " + id1 + " y " + id2 + " ya estan conectados.");
+        }
+        buscarNodo(id1).agregarVecino(id2);
+        buscarNodo(id2).agregarVecino(id1);
+        System.out.println("[Red] Conectados: " + id1 + " <-> " + id2);
+    }
 
-        List<String> recomendados = new ArrayList<>();
+    /*
+     * Calcula el grado de separacion entre dos usuarios usando BFS.
+     *
+     * BFS con arreglos propios (sin Queue ni Map de java.util):
+     *   - cola[]      : arreglo circular de IDs pendientes de visitar.
+     *   - distancia[] : distancia desde id1 para cada posicion de cola.
+     *   - visitados[] : IDs ya procesados para evitar ciclos.
+     *
+     * Retorna -1 si no existe camino entre id1 e id2.
+     */
+    @Override
+    public int gradoSeparacion(String id1, String id2) {
+        if (id1.equals(id2)) return 0;
+
+        String[] cola       = new String[cantNodos];
+        int[]    distancia  = new int[cantNodos];
+        String[] visitados  = new String[cantNodos];
+        int frente = 0, fin = 0, cantVisitados = 0;
+
+        cola[fin]      = id1;
+        distancia[fin] = 0;
+        fin++;
+        visitados[cantVisitados++] = id1;
+
+        while (frente < fin) {
+            String actual    = cola[frente];
+            int    distActual = distancia[frente];
+            frente++;
+
+            NodoGrafo nodo = buscarNodo(actual);
+            if (nodo == null) continue;
+
+            for (int i = 0; i < nodo.cantVecinos; i++) {
+                String vecino = nodo.vecinos[i];
+                if (vecino.equals(id2)) return distActual + 1;
+
+                // Verificamos si ya fue visitado
+                boolean yaVisitado = false;
+                for (int j = 0; j < cantVisitados; j++) {
+                    if (visitados[j].equals(vecino)) { yaVisitado = true; break; }
+                }
+                if (!yaVisitado) {
+                    visitados[cantVisitados++] = vecino;
+                    cola[fin]      = vecino;
+                    distancia[fin] = distActual + 1;
+                    fin++;
+                }
+            }
+        }
+        return -1; // sin camino
+    }
+
+    /*
+     * Recomienda contactos de segundo grado (amigos de amigos no directos).
+     * Retorna ILista<String> propio, sin java.util.List.
+     */
+    @Override
+    public ILista<String> recomendar(String id) {
+        ILista<String> recomendados = new Lista<>();
+        NodoGrafo nodo = buscarNodo(id);
+        if (nodo == null) return recomendados;
+
         for (int i = 0; i < nodo.cantVecinos; i++) {
             NodoGrafo contacto = buscarNodo(nodo.vecinos[i]);
             if (contacto == null) continue;
             for (int j = 0; j < contacto.cantVecinos; j++) {
                 String candidato = contacto.vecinos[j];
                 if (candidato.equals(id)) continue;
-                // Verificar que no sea ya contacto directo ni esté ya en la lista
+
+                // Verificamos que no sea contacto directo
                 boolean esDirecto = false;
-                for (int k = 0; k < nodo.cantVecinos; k++) if (nodo.vecinos[k].equals(candidato)) { esDirecto = true; break; }
-                if (!esDirecto && !recomendados.contains(candidato)) recomendados.add(candidato);
+                for (int k = 0; k < nodo.cantVecinos; k++) {
+                    if (nodo.vecinos[k].equals(candidato)) { esDirecto = true; break; }
+                }
+                if (!esDirecto && !recomendados.contiene(candidato)) {
+                    recomendados.agregar(candidato);
+                }
             }
         }
         return recomendados;
+    }
+
+    /*
+     * Retorna los vecinos directos de un usuario como ILista<String>.
+     * Reemplaza al anterior getGrafo() que usaba Map/List de java.util.
+     */
+    public ILista<String> getVecinos(String id) {
+        ILista<String> vecinos = new Lista<>();
+        NodoGrafo nodo = buscarNodo(id);
+        if (nodo == null) return vecinos;
+        for (int i = 0; i < nodo.cantVecinos; i++) {
+            vecinos.agregar(nodo.vecinos[i]);
+        }
+        return vecinos;
     }
 }
