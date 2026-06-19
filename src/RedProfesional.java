@@ -1,4 +1,5 @@
 import entidades.Usuario;
+import interfaces.IGestorRed;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,7 @@ import java.util.HashMap;
  *   - Diccionario de usuarios (arreglo de pares clave-valor)
  *   - Grafo de contactos (listas de adyacencia con arreglos)
  */
-public class RedProfesional {
+public class RedProfesional implements IGestorRed {
 
     // =====================================================================
     // DICCIONARIO DE USUARIOS

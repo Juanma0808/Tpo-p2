@@ -1,12 +1,13 @@
 package entidades;
 
+import interfaces.IGestorEmpleo;
 import java.util.ArrayList;
 import java.util.List;
 
 /*
  * Representa una empresa que publica ofertas laborales en la plataforma.
  */
-public class Empresa {
+public class Empresa implements IGestorEmpleo {
 
     private String id;
     private String nombre;

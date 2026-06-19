@@ -7,6 +7,7 @@ import java.util.List;
  * Representa a un profesional registrado en la plataforma.
  */
 public class Usuario {
+    
 
     private String id;
     private String nombre;
