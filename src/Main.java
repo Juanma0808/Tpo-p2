@@ -3,7 +3,7 @@ import entidades.Habilidad;
 import entidades.OfertaLaboral;
 import entidades.Postulacion;
 import entidades.Usuario;
-import tda.ILista;
+import tda.Lista;
 
 public class Main {
 
@@ -114,7 +114,7 @@ public class Main {
          *     → Recomendados: Luis (u-003), Sofia (u-006)
          */
         System.out.println(">> Recomendaciones para Ana (u-001):");
-        ILista<String> recsAna = red.recomendar("u-001");
+        Lista<String> recsAna = red.recomendar("u-001");
         for (int i = 0; i < recsAna.longitud(); i++) {
             String rec = recsAna.obtener(i);
             Usuario recUsuario = red.buscarUsuario(rec);
@@ -123,7 +123,7 @@ public class Main {
         }
 
         System.out.println("\n>> Recomendaciones para Carlos (u-002):");
-        ILista<String> recsCarlos = red.recomendar("u-002");
+        Lista<String> recsCarlos = red.recomendar("u-002");
         for (int i = 0; i < recsCarlos.longitud(); i++) {
             String rec = recsCarlos.obtener(i);
             Usuario recUsuario = red.buscarUsuario(rec);
@@ -296,13 +296,13 @@ public class Main {
         separador("8. ELIMINACION — Borrar usuario del sistema");
 
         System.out.println(">> Estado del grafo antes de eliminar a Marta (u-005):");
-        ILista<String> vecinosAntes = red.getVecinos("u-001");
+        Lista<String> vecinosAntes = red.getVecinos("u-001");
         System.out.println("   Vecinos de Ana (u-001): " + vecinosAntes);
 
         red.eliminarUsuario("u-005");
 
         System.out.println("\n>> Estado del grafo despues de eliminar a Marta:");
-        ILista<String> vecinosDespues = red.getVecinos("u-001");
+        Lista<String> vecinosDespues = red.getVecinos("u-001");
         System.out.println("   Vecinos de Ana (u-001): " + vecinosDespues);
         System.out.println("   Busqueda de u-005: " + red.buscarUsuario("u-005"));
 

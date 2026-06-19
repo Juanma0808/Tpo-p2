@@ -1,6 +1,5 @@
 import entidades.Usuario;
 import interfaces.IGestorRed;
-import tda.ILista;
 import tda.Lista;
 
 /*
@@ -265,11 +264,11 @@ public class RedProfesional implements IGestorRed {
 
     /*
      * Recomienda contactos de segundo grado (amigos de amigos no directos).
-     * Retorna ILista<String> propio, sin java.util.List.
+     * Retorna Lista<String> propio, sin java.util.List.
      */
     @Override
-    public ILista<String> recomendar(String id) {
-        ILista<String> recomendados = new Lista<>();
+    public Lista<String> recomendar(String id) {
+        Lista<String> recomendados = new Lista<>();
         NodoGrafo nodo = buscarNodo(id);
         if (nodo == null) return recomendados;
 
@@ -294,11 +293,11 @@ public class RedProfesional implements IGestorRed {
     }
 
     /*
-     * Retorna los vecinos directos de un usuario como ILista<String>.
+     * Retorna los vecinos directos de un usuario como Lista<String>.
      * Reemplaza al anterior getGrafo() que usaba Map/List de java.util.
      */
-    public ILista<String> getVecinos(String id) {
-        ILista<String> vecinos = new Lista<>();
+    public Lista<String> getVecinos(String id) {
+        Lista<String> vecinos = new Lista<>();
         NodoGrafo nodo = buscarNodo(id);
         if (nodo == null) return vecinos;
         for (int i = 0; i < nodo.cantVecinos; i++) {

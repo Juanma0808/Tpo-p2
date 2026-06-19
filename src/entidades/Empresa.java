@@ -1,7 +1,6 @@
 package entidades;
 
 import interfaces.IGestorEmpleo;
-import tda.ILista;
 import tda.Lista;
 
 /*
@@ -20,7 +19,7 @@ public class Empresa implements IGestorEmpleo {
      * Lista de ofertas laborales publicadas por esta empresa.
      * Usa el TDA Lista propio: lista enlazada sin clases de java.util.
      */
-    private ILista<OfertaLaboral> ofertas;
+    private Lista<OfertaLaboral> ofertas;
 
     public Empresa(String id, String nombre, String sector, String descripcion, String emailContacto) {
         if (id == null || id.trim().isEmpty())
@@ -75,7 +74,7 @@ public class Empresa implements IGestorEmpleo {
     public String                getEmailContacto() { return emailContacto; }
 
     @Override
-    public ILista<OfertaLaboral> getOfertas()       { return ofertas; } // retorna TDA Lista propio
+    public Lista<OfertaLaboral> getOfertas()       { return ofertas; } // retorna TDA Lista propio
 
     @Override
     public String toString() {

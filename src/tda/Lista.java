@@ -98,14 +98,14 @@ public class Lista<T> implements ILista<T> {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder("[");
+        String resultado = "[";
         Nodo<T> actual = cabeza;
         while (actual != null) {
-            sb.append(actual.dato);
-            if (actual.siguiente != null) sb.append(", ");
+            resultado = resultado + actual.dato;
+            if (actual.siguiente != null) resultado = resultado + ", ";
             actual = actual.siguiente;
         }
-        sb.append("]");
-        return sb.toString();
+        resultado = resultado + "]";
+        return resultado;
     }
 }

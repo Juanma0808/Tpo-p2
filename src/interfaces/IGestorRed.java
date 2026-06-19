@@ -1,11 +1,11 @@
 package interfaces;
 
 import entidades.Usuario;
-import tda.ILista;
+import tda.Lista;
 
 /*
  * Contrato que define las operaciones de la red profesional.
- * Usa ILista propio en lugar de java.util.List.
+ * Usa Lista propio en lugar de java.util.List.
  */
 public interface IGestorRed {
 
@@ -21,7 +21,7 @@ public interface IGestorRed {
 
     /*
      * Recomienda contactos de segundo grado.
-     * Retorna ILista<String> (TDA propio) en lugar de java.util.List.
+     * Retorna Lista<String> (TDA propio) en lugar de java.util.List.
      */
-    ILista<String> recomendar(String id);
+    Lista<String> recomendar(String id);
 }

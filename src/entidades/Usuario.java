@@ -1,6 +1,5 @@
 package entidades;
 
-import tda.ILista;
 import tda.Lista;
 
 /*
@@ -133,22 +132,22 @@ public class Usuario {
     public Habilidad getHabilidades() { return habilidades; }
 
     /*
-     * Retorna todos los nombres de habilidades como ILista (recorrido DFS).
+     * Retorna todos los nombres de habilidades como Lista (recorrido DFS).
      * Usa el TDA Lista propio, sin ArrayList de java.util.
      */
-    public ILista<String> listarHabilidades() {
-        ILista<String> lista = new Lista<>();
+    public Lista<String> listarHabilidades() {
+        Lista<String> lista = new Lista<>();
         if (habilidades != null) recolectarNombres(habilidades, lista);
         return lista;
     }
 
     /*
      * Recorre el arbol en profundidad acumulando nombres en la lista.
-     * Iteracion por indice sobre ILista (sin for-each de Java).
+     * Iteracion por indice sobre Lista (sin for-each de Java).
      */
-    private void recolectarNombres(Habilidad nodo, ILista<String> acumulador) {
+    private void recolectarNombres(Habilidad nodo, Lista<String> acumulador) {
         acumulador.agregar(nodo.getNombre());
-        ILista<Habilidad> hijos = nodo.getHijos();
+        Lista<Habilidad> hijos = nodo.getHijos();
         for (int i = 0; i < hijos.longitud(); i++) {
             recolectarNombres(hijos.obtener(i), acumulador);
         }

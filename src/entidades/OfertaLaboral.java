@@ -1,8 +1,7 @@
 package entidades;
 
 import java.util.Date;
-import java.util.LinkedList;
-import java.util.Queue;
+import tda.Cola;
 
 /*
  * Oferta de trabajo publicada por una Empresa.
@@ -14,7 +13,7 @@ public class OfertaLaboral {
     private String titulo;
     private String descripcion;
     private Date fecha;
-    private Queue<Postulacion> postulaciones;
+    private Cola<Postulacion> postulaciones;
 
     public OfertaLaboral(String id, Empresa empresa, String titulo, String descripcion) {
         if (id == null || id.trim().isEmpty())
@@ -28,7 +27,7 @@ public class OfertaLaboral {
         this.titulo = titulo.trim();
         this.descripcion = (descripcion != null) ? descripcion.trim() : "";
         this.fecha = new Date();
-        this.postulaciones = new LinkedList<>();
+        this.postulaciones = new Cola<>();
     }
 
     /*
@@ -36,7 +35,7 @@ public class OfertaLaboral {
      */
     public void agregarPostulacion(Postulacion p) {
         if (p == null) throw new IllegalArgumentException("La postulación no puede ser nula.");
-        postulaciones.offer(p);
+        postulaciones.encolar(p);
         System.out.println("[Oferta] Nueva postulación de " + p.getUsuario().getId()
                 + " en oferta '" + titulo + "'");
     }
@@ -46,21 +45,21 @@ public class OfertaLaboral {
      */
     public Postulacion siguientePostulacion() {
         if (!hayPostulaciones()) throw new IllegalStateException("No hay postulaciones en cola.");
-        return postulaciones.poll();
+        return postulaciones.desencolar();
     }
 
-    public boolean hayPostulaciones() { return !postulaciones.isEmpty(); }
+    public boolean hayPostulaciones() { return !postulaciones.estaVacia(); }
 
     public String getId() { return id; }
     public Empresa getEmpresa() { return empresa; }
     public String getTitulo() { return titulo; }
     public String getDescripcion() { return descripcion; }
     public Date getFecha() { return fecha; }
-    public Queue<Postulacion> getPostulaciones() { return postulaciones; }
+    public Cola<Postulacion> getPostulaciones() { return postulaciones; }
 
     @Override
     public String toString() {
         return "[OfertaLaboral] id=" + id + " | titulo=" + titulo
-                + " | empresa=" + empresa.getNombre() + " | postulaciones=" + postulaciones.size();
+                + " | empresa=" + empresa.getNombre() + " | postulaciones=" + postulaciones.longitud();
     }
 }

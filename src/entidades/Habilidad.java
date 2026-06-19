@@ -1,6 +1,5 @@
 package entidades;
 
-import tda.ILista;
 import tda.Lista;
 
 /*
@@ -32,7 +31,7 @@ public class Habilidad {
      * Cada hijo puede tener a su vez su propia lista de hijos,
      * formando la estructura de arbol general.
      */
-    private ILista<Habilidad> hijos;
+    private Lista<Habilidad> hijos;
 
     /*
      * Crea un nodo habilidad con nombre y nivel.
@@ -98,7 +97,7 @@ public class Habilidad {
     public String             getNombre() { return nombre; }
     public String             getNivel()  { return nivel; }
     public Habilidad          getPadre()  { return padre; }
-    public ILista<Habilidad>  getHijos()  { return hijos; } // retorna TDA Lista propio
+    public Lista<Habilidad>   getHijos()  { return hijos; } // retorna TDA Lista propio
 
     @Override
     public String toString() {

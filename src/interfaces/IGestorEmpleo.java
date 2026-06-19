@@ -1,11 +1,11 @@
 package interfaces;
 
 import entidades.OfertaLaboral;
-import tda.ILista;
+import tda.Lista;
 
 /*
  * Contrato que define las operaciones de gestion de empleo.
- * Usa ILista propio en lugar de java.util.List.
+ * Usa Lista propio en lugar de java.util.List.
  */
 public interface IGestorEmpleo {
 
@@ -13,9 +13,9 @@ public interface IGestorEmpleo {
 
     /*
      * Devuelve la lista de ofertas laborales publicadas.
-     * Retorna ILista<OfertaLaboral> (TDA propio) en lugar de java.util.List.
+     * Retorna Lista<OfertaLaboral> (TDA propio) en lugar de java.util.List.
      */
-    ILista<OfertaLaboral> getOfertas();
+    Lista<OfertaLaboral> getOfertas();
 
     void procesarPostulacion();
 }
