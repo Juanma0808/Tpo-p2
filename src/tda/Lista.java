@@ -12,10 +12,10 @@ public class Lista<T> implements ILista<T> {
         }
     }
     private Nodo<T> cabeza;
-    private int tamaño;
+    private int tamanio;
     public Lista() {
         this.cabeza  = null;
-        this.tamaño = 0;
+        this.tamanio = 0;
     }
 
     @Override
@@ -35,7 +35,7 @@ public class Lista<T> implements ILista<T> {
             }
             actual.siguiente = nuevo; // enlazamos al final
         }
-        tamaño++;
+        tamanio++;
     }
 
     @Override
@@ -63,9 +63,9 @@ public class Lista<T> implements ILista<T> {
             // Saltamos el nodo a eliminar enlazando con el siguiente
             anterior.siguiente = anterior.siguiente.siguiente;
         }
-        tamaño--;
+        tamanio--;
     }
-    
+
     @Override
     public boolean contiene(T elemento) {
         Nodo<T> actual = cabeza;
@@ -79,20 +79,20 @@ public class Lista<T> implements ILista<T> {
 
     @Override
     public int longitud() {
-        return tamaño;
+        return tamanio;
     }
 
 
     @Override
     public boolean estaVacia() {
-        return tamaño == 0;
+        return tamanio == 0;
     }
 
 
     private void validarIndice(int indice) {
-        if (indice < 0 || indice >= tamaño)
+        if (indice < 0 || indice >= tamanio)
             throw new IndexOutOfBoundsException(
-                "Indice " + indice + " fuera de rango. Tamaño actual: " + tamaño);
+                "Indice " + indice + " fuera de rango. Tamanio actual: " + tamanio);
     }
 
 

@@ -1,16 +1,16 @@
-package entidades;
+package model;
 
 import tda.Lista;
+import tda.Pila;
 
 /*
  * Representa a un profesional registrado en la plataforma.
  *
  * Estructuras propias utilizadas (sin java.util):
  *
- *   PILA (arreglo manual):
- *     CambioPerfil[] pilaCambios con indice topePila.
- *     push = pilaCambios[++topePila] = cambio
- *     pop  = pilaCambios[topePila--]
+ *   PILA (TDA Pila propio):
+ *     historial: Pila<CambioPerfil> con las modificaciones de perfil.
+ *     editarPerfil apila el cambio; deshacerCambio lo desapila (LIFO).
  *
  *   ARBOL GENERAL de habilidades:
  *     El campo 'habilidades' apunta a la raiz. Habilidad es autoreferencial
@@ -26,10 +26,8 @@ public class Usuario {
     // Raiz del arbol general de habilidades del usuario
     private Habilidad habilidades;
 
-    // PILA LIFO implementada con arreglo manual (sin Stack de java.util)
-    private CambioPerfil[] pilaCambios;
-    private int topePila;
-    private static final int CAPACIDAD_PILA = 20;
+    // Historial de cambios de perfil — TDA Pila propio (LIFO)
+    private Pila<CambioPerfil> historial;
 
     public Usuario(String id, String nombre, String email, String especialidad) {
         if (id == null || id.trim().isEmpty())
@@ -46,8 +44,7 @@ public class Usuario {
         this.email        = email.trim();
         this.especialidad = especialidad.trim();
         this.habilidades  = null;
-        this.pilaCambios  = new CambioPerfil[CAPACIDAD_PILA];
-        this.topePila     = -1; // pila vacia: tope en -1
+        this.historial    = new Pila<>(); // pila vacia
     }
 
     public void registrar() {
@@ -56,7 +53,6 @@ public class Usuario {
 
     /*
      * Modifica un campo del perfil y apila el cambio para poder deshacerlo.
-     * Push: pilaCambios[++topePila] = nuevo CambioPerfil
      */
     public void editarPerfil(String campo, String valor) {
         if (campo == null || campo.trim().isEmpty())
@@ -82,20 +78,19 @@ public class Usuario {
                 throw new IllegalArgumentException("Campo no reconocido: " + campo);
         }
 
-        if (topePila < pilaCambios.length - 1) {
-            pilaCambios[++topePila] = new CambioPerfil(campo.trim().toLowerCase(), valorPrevio, valor.trim());
-        }
+        // Apilamos el cambio en el TDA Pila (push)
+        historial.apilar(new CambioPerfil(campo.trim().toLowerCase(), valorPrevio, valor.trim()));
         System.out.println("[Perfil] Campo '" + campo + "' actualizado en " + id);
     }
 
     /*
-     * Deshace el ultimo cambio de perfil.
-     * Pop: lee pilaCambios[topePila] y decrementa topePila.
+     * Deshace el ultimo cambio de perfil desapilando el TDA Pila (pop).
      */
     public void deshacerCambio() {
-        if (topePila < 0) throw new IllegalStateException("No hay cambios para deshacer.");
+        if (historial.estaVacia())
+            throw new IllegalStateException("No hay cambios para deshacer.");
 
-        CambioPerfil ultimo = pilaCambios[topePila--]; // POP
+        CambioPerfil ultimo = historial.desapilar(); // POP
         switch (ultimo.getCampo()) {
             case "email":        this.email        = ultimo.getValorAnterior(); break;
             case "especialidad": this.especialidad = ultimo.getValorAnterior(); break;

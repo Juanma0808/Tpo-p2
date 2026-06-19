@@ -1,6 +1,6 @@
 package interfaces;
 
-import entidades.OfertaLaboral;
+import model.OfertaLaboral;
 import tda.Lista;
 
 /*

@@ -1,4 +1,4 @@
-package entidades;
+package model;
 
 import tda.Lista;
 
@@ -94,10 +94,10 @@ public class Habilidad {
     public boolean esHoja() { return hijos.estaVacia(); }
 
     // --- Getters ---
-    public String             getNombre() { return nombre; }
-    public String             getNivel()  { return nivel; }
-    public Habilidad          getPadre()  { return padre; }
-    public Lista<Habilidad>   getHijos()  { return hijos; } // retorna TDA Lista propio
+    public String           getNombre() { return nombre; }
+    public String           getNivel()  { return nivel; }
+    public Habilidad        getPadre()  { return padre; }
+    public Lista<Habilidad> getHijos()  { return hijos; } // retorna TDA Lista propio
 
     @Override
     public String toString() {

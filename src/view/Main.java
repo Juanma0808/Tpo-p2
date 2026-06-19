@@ -1,8 +1,11 @@
-import entidades.Empresa;
-import entidades.Habilidad;
-import entidades.OfertaLaboral;
-import entidades.Postulacion;
-import entidades.Usuario;
+package view;
+
+import controller.RedProfesional;
+import model.Empresa;
+import model.Habilidad;
+import model.OfertaLaboral;
+import model.Postulacion;
+import model.Usuario;
 import tda.Lista;
 
 public class Main {
@@ -14,7 +17,7 @@ public class Main {
         // ============================================================
         // 1. Diccionario — Registro y busqueda de usuarios
         // ============================================================
-        separador("1. DICCIONARIO — Registro de usuarios (O(1))");
+        separador("1. DICCIONARIO — Registro de usuarios");
 
         RedProfesional red = new RedProfesional();
 

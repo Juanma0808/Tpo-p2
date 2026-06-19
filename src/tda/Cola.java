@@ -1,6 +1,12 @@
 package tda;
 
-
+/*
+ * Implementacion del TDA Cola (FIFO) mediante lista enlazada propia,
+ * sin utilizar clases de java.util.
+ *
+ * Mantiene referencias al frente (cabeza) y al final (ultimo) para que
+ * encolar y desencolar sean O(1).
+ */
 public class Cola<T> implements ICola<T> {
 
     private static class Nodo<T> {
@@ -13,14 +19,14 @@ public class Cola<T> implements ICola<T> {
         }
     }
 
-    private Nodo<T> frente;  
-    private Nodo<T> ultimo;  
-    private int     tamaño;
+    private Nodo<T> frente;  // primer nodo: el proximo en salir
+    private Nodo<T> ultimo;  // ultimo nodo: donde se encola
+    private int     tamanio;
 
     public Cola() {
         this.frente  = null;
         this.ultimo  = null;
-        this.tamaño = 0;
+        this.tamanio = 0;
     }
 
     @Override
@@ -36,7 +42,7 @@ public class Cola<T> implements ICola<T> {
             ultimo.siguiente = nuevo; // enlazamos al final
             ultimo = nuevo;
         }
-        tamaño++;
+        tamanio++;
     }
 
     @Override
@@ -47,7 +53,7 @@ public class Cola<T> implements ICola<T> {
         T dato = frente.dato;
         frente = frente.siguiente; // avanzamos el frente
         if (frente == null) ultimo = null; // la cola quedo vacia
-        tamaño--;
+        tamanio--;
         return dato;
     }
 
@@ -60,12 +66,12 @@ public class Cola<T> implements ICola<T> {
 
     @Override
     public int longitud() {
-        return tamaño;
+        return tamanio;
     }
 
     @Override
     public boolean estaVacia() {
-        return tamaño == 0;
+        return tamanio == 0;
     }
 
     @Override

@@ -1,6 +1,6 @@
 package interfaces;
 
-import entidades.Usuario;
+import model.Usuario;
 import tda.Lista;
 
 /*

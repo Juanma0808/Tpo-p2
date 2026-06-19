@@ -1,10 +1,10 @@
-package entidades;
+package model;
 
 import java.util.Date;
 
 /*
  * Representa un cambio realizado sobre el perfil de un usuario.
- * Es la unidad que se almacena en la PilaHistorial para permitir
+ * Es la unidad que se almacena en la pila de historial para permitir
  * la operación de "deshacer".
  */
 public class CambioPerfil {

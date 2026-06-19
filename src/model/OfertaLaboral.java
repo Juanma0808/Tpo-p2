@@ -1,4 +1,4 @@
-package entidades;
+package model;
 
 import java.util.Date;
 import tda.Cola;

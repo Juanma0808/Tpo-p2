@@ -1,4 +1,4 @@
-package entidades;
+package model;
 
 import interfaces.IGestorEmpleo;
 import tda.Lista;
@@ -68,10 +68,10 @@ public class Empresa implements IGestorEmpleo {
     }
 
     // --- Getters ---
-    public String                getId()            { return id; }
-    public String                getNombre()        { return nombre; }
-    public String                getSector()        { return sector; }
-    public String                getEmailContacto() { return emailContacto; }
+    public String               getId()            { return id; }
+    public String               getNombre()        { return nombre; }
+    public String               getSector()        { return sector; }
+    public String               getEmailContacto() { return emailContacto; }
 
     @Override
     public Lista<OfertaLaboral> getOfertas()       { return ofertas; } // retorna TDA Lista propio
