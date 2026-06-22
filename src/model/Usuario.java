@@ -52,7 +52,8 @@ public class Usuario {
     }
 
     /*
-     * Modifica un campo del perfil y apila el cambio para poder deshacerlo.
+     * Cambia un campo del perfil. Antes de pisar el valor viejo lo guardo
+     * en la pila, asi despues lo puedo deshacer si me arrepiento.
      */
     public void editarPerfil(String campo, String valor) {
         if (campo == null || campo.trim().isEmpty())
@@ -84,7 +85,8 @@ public class Usuario {
     }
 
     /*
-     * Deshace el ultimo cambio de perfil desapilando el TDA Pila (pop).
+     * Deshacer: saco el ultimo cambio de la pila y vuelvo el campo
+     * a como estaba antes. Como es una pila, deshago del mas nuevo al mas viejo.
      */
     public void deshacerCambio() {
         if (historial.estaVacia())
@@ -107,8 +109,8 @@ public class Usuario {
     }
 
     /*
-     * Agrega una habilidad al arbol. Si no hay raiz, la establece como raiz.
-     * Si se indica un nombrePadre, busca ese nodo con DFS y agrega como hijo.
+     * Agrego una habilidad al arbol. Si todavia no hay nada, esta queda de raiz.
+     * Si ya hay, busco al padre que me pasan y la cuelgo de ahi.
      */
     public void agregarHabilidad(Habilidad h, String nombrePadre) {
         if (habilidades == null) {

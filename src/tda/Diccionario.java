@@ -35,7 +35,7 @@ public class Diccionario<K, V> implements IDiccionario<K, V> {
         if (clave == null)
             throw new IllegalArgumentException("La clave no puede ser nula.");
 
-        // Si la clave ya existe, actualizamos su valor
+        // si la clave ya estaba, le piso el valor y listo
         Entrada<K, V> actual = cabeza;
         while (actual != null) {
             if (actual.clave.equals(clave)) {
@@ -45,7 +45,7 @@ public class Diccionario<K, V> implements IDiccionario<K, V> {
             actual = actual.siguiente;
         }
 
-        // No existia: insertamos una nueva entrada al inicio
+        // si no estaba, la meto al principio (es lo mas rapido)
         Entrada<K, V> nueva = new Entrada<>(clave, valor);
         nueva.siguiente = cabeza;
         cabeza = nueva;
@@ -54,12 +54,13 @@ public class Diccionario<K, V> implements IDiccionario<K, V> {
 
     @Override
     public V obtener(K clave) {
+        // recorro la lista buscando la clave; si no aparece, devuelvo null
         Entrada<K, V> actual = cabeza;
         while (actual != null) {
             if (actual.clave.equals(clave)) return actual.valor;
             actual = actual.siguiente;
         }
-        return null; // no encontrada
+        return null;
     }
 
     @Override

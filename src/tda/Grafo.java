@@ -41,7 +41,8 @@ public class Grafo<T> implements IGrafo<T> {
         if (estanConectados(v1, v2))
             throw new IllegalStateException("Los vertices " + v1 + " y " + v2 + " ya estan conectados.");
 
-        // Arista bidireccional: cada uno aparece en la lista del otro
+        // como es no dirigido, la conexion va en los dos sentidos:
+        // me agrego en la lista del otro y el otro en la mia
         adyacencia.obtener(v1).agregar(v2);
         adyacencia.obtener(v2).agregar(v1);
     }
@@ -90,7 +91,9 @@ public class Grafo<T> implements IGrafo<T> {
         if (!existeVertice(origen) || !existeVertice(destino)) return -1;
         if (origen.equals(destino)) return 0;
 
-        // BFS usando TDA propios: Cola para la frontera, Diccionario para distancias
+        // BFS: arranco en el origen y voy avanzando de a un nivel a la vez.
+        // la cola me da a quien visitar y el diccionario guarda a que distancia
+        // esta cada uno (y de paso me sirve para no repetir).
         Cola<T> frontera = new Cola<>();
         Diccionario<T, Integer> distancia = new Diccionario<>();
 
@@ -104,15 +107,15 @@ public class Grafo<T> implements IGrafo<T> {
             Lista<T> vecinos = adyacentes(actual);
             for (int i = 0; i < vecinos.longitud(); i++) {
                 T vecino = vecinos.obtener(i);
-                if (vecino.equals(destino)) return distActual + 1;
+                if (vecino.equals(destino)) return distActual + 1; // lo encontre
 
-                // Si no fue visitado, registramos su distancia y lo encolamos
+                // si no lo vi antes, le anoto la distancia y lo dejo para visitar
                 if (!distancia.contiene(vecino)) {
                     distancia.insertar(vecino, distActual + 1);
                     frontera.encolar(vecino);
                 }
             }
         }
-        return -1; // sin camino
+        return -1; // no hay camino entre los dos
     }
 }

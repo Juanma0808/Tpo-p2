@@ -34,12 +34,13 @@ public class Cola<T> implements ICola<T> {
         if (elemento == null)
             throw new IllegalArgumentException("No se puede encolar un elemento nulo.");
 
+        // siempre agrego al final, como cuando te ponés ultimo en una fila
         Nodo<T> nuevo = new Nodo<>(elemento);
         if (estaVacia()) {
-            frente = nuevo; // cola vacia: el nuevo nodo es frente y ultimo
+            frente = nuevo; // si estaba vacia, el nuevo es frente y final a la vez
             ultimo = nuevo;
         } else {
-            ultimo.siguiente = nuevo; // enlazamos al final
+            ultimo.siguiente = nuevo;
             ultimo = nuevo;
         }
         tamanio++;
@@ -50,9 +51,10 @@ public class Cola<T> implements ICola<T> {
         if (estaVacia())
             throw new IllegalStateException("La cola esta vacia.");
 
+        // sale el primero que entro (el del frente)
         T dato = frente.dato;
-        frente = frente.siguiente; // avanzamos el frente
-        if (frente == null) ultimo = null; // la cola quedo vacia
+        frente = frente.siguiente;
+        if (frente == null) ultimo = null; // si no queda nadie, reseteo el final
         tamanio--;
         return dato;
     }

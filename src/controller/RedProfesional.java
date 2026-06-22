@@ -31,7 +31,8 @@ public class RedProfesional implements IGestorRed {
     }
 
     /*
-     * Registra un usuario en el diccionario y lo agrega al grafo como vertice.
+     * Doy de alta un usuario: lo guardo en el diccionario (para buscarlo por id)
+     * y lo sumo al grafo como nodo (para despues poder conectarlo).
      */
     @Override
     public void registrarUsuario(Usuario u) {
@@ -89,8 +90,8 @@ public class RedProfesional implements IGestorRed {
     }
 
     /*
-     * Recomienda contactos de segundo grado (amigos de amigos no directos).
-     * Retorna Lista<String> propio, sin java.util.List.
+     * Recomiendo "amigos de mis amigos": agarro mis contactos directos y miro
+     * los contactos de ellos. Los que todavia no conozco, me los sugiere.
      */
     @Override
     public Lista<String> recomendar(String id) {
@@ -102,7 +103,7 @@ public class RedProfesional implements IGestorRed {
             Lista<String> segundoGrado = contactos.adyacentes(directos.obtener(i));
             for (int j = 0; j < segundoGrado.longitud(); j++) {
                 String candidato = segundoGrado.obtener(j);
-                // Excluimos al propio usuario, sus contactos directos y duplicados
+                // dejo afuera a mi mismo, a los que ya son mis contactos y a los repetidos
                 if (!candidato.equals(id)
                         && !directos.contiene(candidato)
                         && !recomendados.contiene(candidato)) {

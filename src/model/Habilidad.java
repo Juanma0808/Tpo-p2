@@ -64,28 +64,18 @@ public class Habilidad {
     }
 
     /*
-     * Busca una habilidad por nombre dentro del subarbol usando DFS recursivo.
-     *
-     * RECORRIDO DFS (Depth First Search):
-     *   1. Compara el nodo actual con el nombre buscado.
-     *   2. Recorre cada hijo con un bucle por indice (sin for-each de Java).
-     *   3. Si un hijo devuelve resultado no nulo, lo propaga hacia arriba.
-     *   4. Si ningun hijo lo encontro, retorna null.
-     *
-     * Complejidad: O(n) donde n es el total de nodos del arbol.
-     *
-     * @param nombre Nombre a buscar (no distingue mayusculas/minusculas).
-     * @return El nodo Habilidad encontrado, o null si no existe.
+     * Busca una habilidad por nombre bajando por el arbol (DFS recursivo).
+     * Primero me fijo si soy yo; si no, le pregunto a cada hijo.
      */
     public Habilidad buscar(String nombre) {
-        if (this.nombre.equalsIgnoreCase(nombre)) return this; // caso base
+        if (this.nombre.equalsIgnoreCase(nombre)) return this; // soy el que buscaban
 
-        // Recorrido por indice sobre el TDA Lista (sin Iterator de Java)
+        // me meto en cada hijo a ver si lo encuentra el o alguno de sus descendientes
         for (int i = 0; i < hijos.longitud(); i++) {
             Habilidad encontrado = hijos.obtener(i).buscar(nombre);
             if (encontrado != null) return encontrado;
         }
-        return null;
+        return null; // no esta en esta rama
     }
 
     /*
