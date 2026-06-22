@@ -20,7 +20,7 @@ public class CambioPerfil {
             throw new IllegalArgumentException("El nuevo valor no puede ser nulo.");
         }
 
-        this.campo = campo.trim(); //.trim elimina espacios innecesarios
+        this.campo = campo.trim(); //Elimina espacios innecesarios
         this.valorAnterior = valorAnterior;
         this.valorNuevo = valorNuevo;
         this.fecha = new Date();

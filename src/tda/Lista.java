@@ -13,6 +13,8 @@ public class Lista<T> implements ILista<T> {
     }
     private Nodo<T> cabeza;
     private int tamaño;
+    
+    
     public Lista() {
         this.cabeza  = null;
         this.tamaño = 0;

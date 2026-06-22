@@ -50,7 +50,6 @@ public class Empresa implements IGestorEmpleo {
         System.out.println("[Empresa] '" + nombre + "': no hay postulaciones pendientes.");
     }
 
-
     public String getId() { return id; }
     public String getNombre() { return nombre; }
     public String getSector() { return sector; }
