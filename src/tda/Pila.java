@@ -1,11 +1,5 @@
 package tda;
 
-/*
- * Implementacion del TDA Pila (LIFO) mediante lista enlazada,
- *
- * El tope de la pila es siempre la cabeza de la lista, por lo que
- * apilar y desapilar son O(1).
- */
 public class Pila<T> implements IPila<T> {
 
     private static class Nodo<T> {
@@ -19,11 +13,11 @@ public class Pila<T> implements IPila<T> {
     }
 
     private Nodo<T> tope;     // primer nodo: el proximo en salir
-    private int     tamanio;
+    private int     tamaño;
 
     public Pila() {
         this.tope    = null;
-        this.tamanio = 0;
+        this.tamaño = 0;
     }
 
     @Override
@@ -31,11 +25,11 @@ public class Pila<T> implements IPila<T> {
         if (elemento == null)
             throw new IllegalArgumentException("No se puede apilar un elemento nulo.");
 
-        // el que entra queda arriba de todo, asi que pasa a ser el nuevo tope
+        // El que entra queda arriba de todo, asi que pasa a ser el nuevo tope
         Nodo<T> nuevo = new Nodo<>(elemento);
         nuevo.siguiente = tope;
         tope = nuevo;
-        tamanio++;
+        tamaño++;
     }
 
     @Override
@@ -43,10 +37,10 @@ public class Pila<T> implements IPila<T> {
         if (estaVacia())
             throw new IllegalStateException("La pila esta vacia.");
 
-        // saco el de arriba y el tope baja al que seguia
+        // Saco el de arriba y el tope baja al que seguia
         T dato = tope.dato;
         tope = tope.siguiente;
-        tamanio--;
+        tamaño--;
         return dato;
     }
 
@@ -59,12 +53,12 @@ public class Pila<T> implements IPila<T> {
 
     @Override
     public int longitud() {
-        return tamanio;
+        return tamaño;
     }
 
     @Override
     public boolean estaVacia() {
-        return tamanio == 0;
+        return tamaño == 0;
     }
 
     @Override

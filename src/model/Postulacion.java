@@ -2,9 +2,6 @@ package model;
 
 import java.util.Date;
 
-/*
- * Representa la postulacion de un usuario a una oferta laboral.
- */
 public class Postulacion {
 
     private String id;
@@ -13,9 +10,6 @@ public class Postulacion {
     private Date fecha;
     private String estado;
 
-    /*
-     * Crea una postulacion vinculando un usuario con una oferta laboral.
-     */
     public Postulacion(String id, Usuario usuario, OfertaLaboral oferta) {
         if (id == null)
             throw new IllegalArgumentException("El ID de postulacion no puede ser nulo.");
@@ -27,20 +21,16 @@ public class Postulacion {
         this.id      = id;
         this.usuario = usuario;
         this.oferta  = oferta;
-        this.fecha   = new Date(); // marca temporal automatica al postularse
+        this.fecha   = new Date(); // Marca temporal automática al postularse
         this.estado  = "PENDIENTE";
     }
 
-
-    public String        getId()      { return id; }
-    public Usuario       getUsuario() { return usuario; }
+    public String getId() { return id; }
+    public Usuario getUsuario() { return usuario; }
     public OfertaLaboral getOferta()  { return oferta; }
-    public Date          getFecha()   { return fecha; }
-    public String        getEstado()  { return estado; }
+    public Date getFecha() { return fecha; }
+    public String getEstado() { return estado; }
 
-    /*
-     * Actualiza el estado de la postulacion.
-     */
     public void setEstado(String estado) {
         if (estado == null)
             throw new IllegalArgumentException("El estado no puede ser nulo o vacio.");

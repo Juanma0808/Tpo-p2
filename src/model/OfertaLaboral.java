@@ -3,9 +3,6 @@ package model;
 import java.util.Date;
 import tda.Cola;
 
-/*
- * Oferta de trabajo publicada por una Empresa.
- */
 public class OfertaLaboral {
 
     private String id;
@@ -30,9 +27,7 @@ public class OfertaLaboral {
         this.postulaciones = new Cola<>();
     }
 
-    /*
-     * Encola una nueva postulación al final de la cola FIFO.
-     */
+    //Encola una nueva postulación al final de la cola FIFO.
     public void agregarPostulacion(Postulacion p) {
         if (p == null) throw new IllegalArgumentException("La postulación no puede ser nula.");
         postulaciones.encolar(p);
@@ -40,9 +35,7 @@ public class OfertaLaboral {
                 + " en oferta '" + titulo + "'");
     }
 
-    /*
-     * Desencola y retorna la postulación más antigua (FIFO).
-     */
+    //Desencola y retorna la postulación más antigua (FIFO).
     public Postulacion siguientePostulacion() {
         if (!hayPostulaciones()) throw new IllegalStateException("No hay postulaciones en cola.");
         return postulaciones.desencolar();

@@ -5,18 +5,14 @@ package tda;
  */
 public interface IPila<T> {
 
-    // Apila un elemento en el tope de la pila.
+    //Apila un elemento en el tope de la pila.
     void apilar(T elemento);
-
-    // Desapila y retorna el elemento del tope.
+    //Desapila y retorna el elemento del tope.
     T desapilar();
-
-    // Retorna el elemento del tope sin desapilarlo.
+    //Retorna el elemento del tope sin desapilarlo.
     T tope();
-
-    // Cantidad de elementos en la pila.
+    //Cantidad de elementos en la pila.
     int longitud();
-
     // Indica si la pila no tiene elementos.
     boolean estaVacia();
 }

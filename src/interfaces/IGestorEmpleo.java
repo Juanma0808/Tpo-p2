@@ -3,19 +3,14 @@ package interfaces;
 import model.OfertaLaboral;
 import tda.Lista;
 
-/*
- * Contrato que define las operaciones de gestion de empleo.
- * Usa Lista propio en lugar de java.util.List.
- */
 public interface IGestorEmpleo {
 
+	//Agrega oferta al final de la lista de la empresa
     void publicarOferta(OfertaLaboral o);
-
-    /*
-     * Devuelve la lista de ofertas laborales publicadas.
-     * Retorna Lista<OfertaLaboral> (TDA propio) en lugar de java.util.List.
-     */
+    
+    //Devuelve la lista de ofertas laborales publicadas por la empresa.
     Lista<OfertaLaboral> getOfertas();
-
+    
+    //Procesa la siguiente postulacion en la cola FIFO de la primera oferta que tenga postulaciones pendientes.
     void procesarPostulacion();
 }

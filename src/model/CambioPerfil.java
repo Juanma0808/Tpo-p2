@@ -2,11 +2,6 @@ package model;
 
 import java.util.Date;
 
-/*
- * Representa un cambio realizado sobre el perfil de un usuario.
- * Es la unidad que se almacena en la pila de historial para permitir
- * la operación de "deshacer".
- */
 public class CambioPerfil {
 
     private String campo;
@@ -15,7 +10,6 @@ public class CambioPerfil {
     private Date fecha;
 
     public CambioPerfil(String campo, String valorAnterior, String valorNuevo) {
-        // Validación de Robustez: ningún campo puede ser null o vacío
         if (campo == null || campo.trim().isEmpty()) {
             throw new IllegalArgumentException("El campo modificado no puede ser nulo o vacío.");
         }
@@ -26,7 +20,7 @@ public class CambioPerfil {
             throw new IllegalArgumentException("El nuevo valor no puede ser nulo.");
         }
 
-        this.campo = campo.trim();
+        this.campo = campo.trim(); //.trim elimina espacios innecesarios
         this.valorAnterior = valorAnterior;
         this.valorNuevo = valorNuevo;
         this.fecha = new Date();
@@ -36,15 +30,12 @@ public class CambioPerfil {
     public String getCampo() {
         return campo;
     }
-
     public String getValorAnterior() {
         return valorAnterior;
     }
-
     public String getValorNuevo() {
         return valorNuevo;
     }
-
     public Date getFecha() {
         return fecha;
     }

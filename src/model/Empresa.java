@@ -3,10 +3,6 @@ package model;
 import interfaces.IGestorEmpleo;
 import tda.Lista;
 
-/*
- * Representa una empresa que publica ofertas laborales en la plataforma.
- * La lista de ofertas usa el TDA Lista propio (no ArrayList de Java).
- */
 public class Empresa implements IGestorEmpleo {
 
     private String id;
@@ -14,11 +10,6 @@ public class Empresa implements IGestorEmpleo {
     private String sector;
     private String emailContacto;
     private String descripcion;
-
-    /*
-     * Lista de ofertas laborales publicadas por esta empresa.
-     * Usa el TDA Lista propio: lista enlazada sin clases de java.util.
-     */
     private Lista<OfertaLaboral> ofertas;
 
     public Empresa(String id, String nombre, String sector, String descripcion, String emailContacto) {
@@ -27,32 +18,24 @@ public class Empresa implements IGestorEmpleo {
         if (nombre == null || nombre.trim().isEmpty())
             throw new IllegalArgumentException("El nombre de empresa no puede ser nulo o vacio.");
 
-        this.id            = id.trim();
-        this.nombre        = nombre.trim();
-        this.sector        = (sector != null)        ? sector.trim()        : "";
-        this.descripcion   = (descripcion != null)   ? descripcion.trim()   : "";
-        this.emailContacto = (emailContacto != null) ? emailContacto.trim() : "";
-        this.ofertas       = new Lista<>(); // lista enlazada propia, sin ArrayList
+        this.id = id.trim(); //.trim elimina espacios innecesarios
+        this.nombre = nombre.trim(); //.trim elimina espacios innecesarios
+        this.sector = (sector != null) ? sector.trim() : ""; //.trim elimina espacios innecesarios
+        this.descripcion = (descripcion != null) ? descripcion.trim() : ""; //.trim elimina espacios innecesarios
+        this.emailContacto = (emailContacto != null) ? emailContacto.trim() : "";//.trim elimina espacios innecesarios
+        this.ofertas = new Lista<>();
     }
 
-    /*
-     * Publica una nueva oferta laboral agregandola al final de la lista.
-     */
     @Override
     public void publicarOferta(OfertaLaboral oferta) {
         if (oferta == null) throw new IllegalArgumentException("La oferta no puede ser nula.");
-        ofertas.agregar(oferta);  // TDA Lista: agregar al final
+        ofertas.agregar(oferta);
         System.out.println("[Empresa] " + nombre + " publico oferta: " + oferta.getTitulo());
     }
 
-    /*
-     * Procesa la siguiente postulacion en la cola FIFO de la primera oferta
-     * que tenga postulaciones pendientes.
-     * Recorre la lista de ofertas por indice (sin for-each de Java).
-     */
     @Override
     public void procesarPostulacion() {
-        // Iteracion por indice sobre el TDA Lista propio
+        // Iteración por indice sobre lista de ofertas
         for (int i = 0; i < ofertas.longitud(); i++) {
             OfertaLaboral oferta = ofertas.obtener(i);
             if (oferta.hayPostulaciones()) {
@@ -67,14 +50,14 @@ public class Empresa implements IGestorEmpleo {
         System.out.println("[Empresa] '" + nombre + "': no hay postulaciones pendientes.");
     }
 
-    // --- Getters ---
-    public String               getId()            { return id; }
-    public String               getNombre()        { return nombre; }
-    public String               getSector()        { return sector; }
-    public String               getEmailContacto() { return emailContacto; }
+
+    public String getId() { return id; }
+    public String getNombre() { return nombre; }
+    public String getSector() { return sector; }
+    public String getEmailContacto() { return emailContacto; }
 
     @Override
-    public Lista<OfertaLaboral> getOfertas()       { return ofertas; } // retorna TDA Lista propio
+    public Lista<OfertaLaboral> getOfertas() { return ofertas; }
 
     @Override
     public String toString() {

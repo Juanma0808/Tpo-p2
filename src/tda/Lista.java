@@ -12,10 +12,10 @@ public class Lista<T> implements ILista<T> {
         }
     }
     private Nodo<T> cabeza;
-    private int tamanio;
+    private int tamaño;
     public Lista() {
         this.cabeza  = null;
-        this.tamanio = 0;
+        this.tamaño = 0;
     }
 
     @Override
@@ -35,13 +35,14 @@ public class Lista<T> implements ILista<T> {
             }
             actual.siguiente = nuevo; // enlazamos al final
         }
-        tamanio++;
+        tamaño++;
     }
 
     @Override
     public T obtener(int indice) {
         validarIndice(indice);
         Nodo<T> actual = cabeza;
+        //Recorremos lista desde inicio hasta el indice dado
         for (int i = 0; i < indice; i++) {
             actual = actual.siguiente;
         }
@@ -63,12 +64,13 @@ public class Lista<T> implements ILista<T> {
             // Saltamos el nodo a eliminar enlazando con el siguiente
             anterior.siguiente = anterior.siguiente.siguiente;
         }
-        tamanio--;
+        tamaño--;
     }
 
     @Override
     public boolean contiene(T elemento) {
         Nodo<T> actual = cabeza;
+        //Recorremos hasta encontrar elemento o finalizar la lista
         while (actual != null) {
             if (actual.dato.equals(elemento)) return true;
             actual = actual.siguiente;
@@ -79,20 +81,20 @@ public class Lista<T> implements ILista<T> {
 
     @Override
     public int longitud() {
-        return tamanio;
+        return tamaño;
     }
 
 
     @Override
     public boolean estaVacia() {
-        return tamanio == 0;
+        return tamaño == 0;
     }
 
-
+    // Funcion auxiliar para validar que se pase un indice válido
     private void validarIndice(int indice) {
-        if (indice < 0 || indice >= tamanio)
+        if (indice < 0 || indice >= tamaño)
             throw new IndexOutOfBoundsException(
-                "Indice " + indice + " fuera de rango. Tamanio actual: " + tamanio);
+                "Indice " + indice + " fuera de rango. Tamanio actual: " + tamaño);
     }
 
 
